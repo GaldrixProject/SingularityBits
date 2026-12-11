@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = []
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+authors = ["DWVoid <yshliu0321@icloud.com>"]
+repository = "https://github.com/GaldrixProject/SingularityBits"
+rust-version = "1.85"
+
+[workspace.dependencies]

@@ -1,0 +1,28 @@
+# Rust build products
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Per-workspace session store (runtime data, never committed)
+/.singularity/
+**/.singularity/
+
+# Local reference material
+/ref/
+
+# Node dependencies
+node_modules/
+
+# Local run artifacts
+*.log
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
