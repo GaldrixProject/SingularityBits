@@ -1,0 +1,15 @@
+[package]
+name = "session_storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core library: session persistence traits, types, errors, storage-contract validation, WorkspaceLayout, invariants"
+
+# async-trait is required because async fn in traits is NOT dyn-compatible in
+# this toolchain (rustc 1.100.1): SessionHandle must be a trait object
+# (Box<dyn SessionHandle>), so its async methods are boxed-future fns.
+# The minimal lossless-JSON value is provided locally (see src/types.rs).
+[dependencies]
+async-trait = "0.1"

@@ -1,28 +1,91 @@
-# Rust build products
+# =============================================================================
+# SingularityBits — ignore rules
+# Tracked on purpose: Cargo.toml, Cargo.lock, all crate sources and READMEs,
+# session_storage_dsh/js/{package.json,lib/,test-crash.mjs}.
+# Everything else in this file is machine-local, generated, or secret.
+# =============================================================================
+
+# --- Rust build products -----------------------------------------------------
 /target/
 **/target/
 **/*.rs.bk
 *.pdb
+*.profraw
+*.profdata
+/coverage/
+lcov.info
+.rustc_info.json
 
-# Per-workspace session store (runtime data, never committed)
+# --- Session store data (runtime, per workspace, never source) ---------------
 /.singularity/
 **/.singularity/
+*.tar
+*.tar.zst
+*.zip
+*.zst
+*.tgz
 
-# Local reference material
+# --- Test fixtures, dumps and reports ----------------------------------------
+*.jsonl
+*.jsonl.zst
+*.jsonl.zstd
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*-report.json
+
+# --- Logs and local run output -----------------------------------------------
+*.log
+*.out
+*.err
+nohup.out
+
+# --- Node / JS dependencies --------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+js/dist/
+
+# --- Python leftovers (throwaway probes must never land in the repo) ---------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Secrets and credentials (defence in depth) ------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- Local / machine-specific files ------------------------------------------
+# One-off scripts (e.g. rescue helpers) that embed host paths, session ids or
+# credentials live here as `/local/<name>.sh`, never at the workspace root.
+/local/
+/scratch/
+/notes/
+*.local.toml
+HOOKS.local.md
+
+# --- Reference material (local copies of external specs/sources) -------------
 /ref/
 
-# Node dependencies
-node_modules/
-
-# Local run artifacts
-*.log
-
-# IDE / editor
+# --- IDE / editor ------------------------------------------------------------
 .idea/
 *.iml
 .vscode/
 *.swp
+*.swo
+*~
+.zed/
 
-# OS
+# --- OS ----------------------------------------------------------------------
 .DS_Store
+._*
 Thumbs.db
+desktop.ini

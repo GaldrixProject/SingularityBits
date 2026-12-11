@@ -1,0 +1,19 @@
+[package]
+name = "session_storage_dsh"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Cordis-plugin adapter bridging session_storage core to the dsh (Cordis) plugin system"
+
+[dependencies]
+session_storage = { path = "../session_storage" }
+# Impls of session_storage's #[async_trait] traits must also use #[async_trait].
+async-trait = "0.1"
+
+# The ssb-bridge binary speaks the dsh wire protocol to the Cordis plugin
+# (session_storage_dsh/js). It needs the concrete store plus its JSON stack.
+session_storage_backend = { path = "../session_storage_backend" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

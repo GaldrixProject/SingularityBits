@@ -1,0 +1,17 @@
+[package]
+name = "session_storage_dsh_migrate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Import a dsh JSONL session store into the per-workspace tar+zstd+sqlite store"
+
+[dependencies]
+session_storage = { path = "../session_storage" }
+session_storage_backend = { path = "../session_storage_backend" }
+zstd = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+async-trait = "0.1"

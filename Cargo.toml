@@ -1,13 +1,31 @@
+# Cargo workspace root for the Singularity session-storage crates.
+#
+# Members:
+#   - session_storage             : core library (traits, types, errors, storage-contract
+#                                   validation, WorkspaceLayout, invariant documentation).
+#   - session_storage_dsh         : Cordis (dsh) bridge: the `sessionPersistence` plugin
+#                                   plus the `ssb-bridge` wire process owning the store.
+#   - session_storage_backend     : concrete storage backend (append-only tar archive of
+#                                   zstd-compressed immutable JSONL segments + SQLite index).
+#   - session_storage_dsh_migrate : one-shot importer moving a legacy dsh JSONL store
+#                                   into the per-workspace store.
+#
+# The workspace intentionally keeps dependencies to a minimum: the core uses
+# native `async fn in trait` (Rust >= 1.75, satisfied by the rustup-managed
+# stable toolchain), so no async-trait / thiserror / serde are required there.
+
 [workspace]
 resolver = "3"
-members = []
+members = [
+    "session_storage",
+    "session_storage_dsh",
+    "session_storage_backend",
+    "session_storage_dsh_migrate",
+]
 
 [workspace.package]
-version = "0.0.1"
-edition = "2024"
+version = "0.1.0"
+edition = "2021"
 license = "MIT"
 authors = ["DWVoid <yshliu0321@icloud.com>"]
 repository = "https://github.com/GaldrixProject/SingularityBits"
-rust-version = "1.85"
-
-[workspace.dependencies]

@@ -1,0 +1,22 @@
+[package]
+name = "session_storage_backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Concrete session_storage backend: append-only tar archive of zstd-compressed immutable JSONL segments indexed by SQLite"
+
+[dependencies]
+session_storage = { path = "../session_storage" }
+async-trait = "0.1"
+tar = "0.4"
+zstd = "0.13"
+# bundled: compile the SQLite amalgamation in-tree (no system libsqlite3 linkage).
+rusqlite = { version = "0.34", features = ["bundled"] }
+# Named directly for the memory VFS: rusqlite re-exports `open_with_vfs` but
+# not the raw `sqlite3_vfs` bindings a custom VFS has to implement.
+libsqlite3-sys = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
