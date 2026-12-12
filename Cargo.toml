@@ -3,23 +3,26 @@
 # Members:
 #   - session_storage             : core library (traits, types, errors, storage-contract
 #                                   validation, WorkspaceLayout, invariant documentation).
-#   - session_storage_dsh         : Cordis (dsh) bridge: the `sessionPersistence` plugin
+#   - session_storage_backend     : concrete backend (append-only tar archive of
+#                                   zstd-compressed immutable JSONL segments + SQLite index,
+#                                   plus the content-addressed attachment archive).
+#   - session_storage_dsh         : Cordis (dsh) adapter: the `sessionPersistence` plugin
 #                                   plus the `ssb-bridge` wire process owning the store.
-#   - session_storage_backend     : concrete storage backend (append-only tar archive of
-#                                   zstd-compressed immutable JSONL segments + SQLite index).
 #   - session_storage_dsh_migrate : one-shot importer moving a legacy dsh JSONL store
-#                                   into the per-workspace store.
+#                                   into the per-workspace store, and `parity-check`,
+#                                   which proves the import before the legacy store is
+#                                   purged.
 #
 # The workspace intentionally keeps dependencies to a minimum: the core uses
-# native `async fn in trait` (Rust >= 1.75, satisfied by the rustup-managed
-# stable toolchain), so no async-trait / thiserror / serde are required there.
+# `async-trait` (needed because `async fn in trait` is not dyn-compatible for the
+# handle trait objects), and serde/serde_json stop at the backend.
 
 [workspace]
 resolver = "3"
 members = [
     "session_storage",
-    "session_storage_dsh",
     "session_storage_backend",
+    "session_storage_dsh",
     "session_storage_dsh_migrate",
 ]
 

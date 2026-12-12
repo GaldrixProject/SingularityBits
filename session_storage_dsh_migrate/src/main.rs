@@ -7,7 +7,18 @@
 //!
 //! ## Target
 //!
-//! `<cwd>/.singularity/store/v1/session/<id>/` plus the shared SHA-256 archive.
+//! `<cwd>/.singularity/store/v1/session/<id>/` plus that workspace's own
+//! attachment archive (`<root>/attachment/`), which is where this importer
+//! stores the bytes. At runtime `ssb-bridge` saves without a `root` into the
+//! ONE shared archive (`<DSH_HOME>/storages/ssb-attachments`), so a reader must
+//! fall back to that archive; `parity-check` proves both.
+//!
+//! ## Verifying an import
+//!
+//! `parity-check` (see `src/bin/parity-check.rs`) compares this importer's
+//! output with the legacy store session by session: header fields, every event
+//! (ordered `data`), index/tar bookkeeping and every attachment reference. Run
+//! it before the legacy store is deleted.
 //!
 //! ## Attachments keep their ids
 //!

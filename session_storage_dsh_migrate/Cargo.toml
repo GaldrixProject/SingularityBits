@@ -15,3 +15,11 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 async-trait = "0.1"
+
+# `parity-check` (src/bin/parity-check.rs) proves a migrated store before the
+# legacy store is purged; `dsh-migrate` imports it.
+#
+# dev-dependencies: the tests edit a store's sqlite index directly to simulate
+# damage, using the same crate (and feature set) the backend already compiles.
+[dev-dependencies]
+rusqlite = { version = "0.34", features = ["bundled"] }
